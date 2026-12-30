@@ -1,10 +1,12 @@
 // src/components/Contact.jsx
 import React, { useState } from 'react';
+import { CV_DATA } from '../constants';
 
 export default function Contact({ darkMode }) {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '', website: '' });
   const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState('idle'); // idle, sending, sent or failed
+  const [failure, setFailure] = useState('');
 
   const validateForm = () => {
     const newErrors = {};
@@ -37,21 +39,35 @@ export default function Contact({ darkMode }) {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const newErrors = validateForm();
     
-    if (Object.keys(newErrors).length === 0) {
-      // Form is valid - here you would send to backend
-      console.log('Form submitted:', formData);
-      setSubmitted(true);
-      setFormData({ name: '', email: '', message: '' });
-      
-      // Reset success message after 3 seconds
-      setTimeout(() => setSubmitted(false), 3000);
-    } else {
+    if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
+      return;
     }
+
+    setStatus('sending');
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const result = await response.json().catch(() => ({}));
+
+      if (response.ok && result.ok) {
+        setStatus('sent');
+        setFormData({ name: '', email: '', message: '', website: '' });
+        return;
+      }
+      if (result.errors) setErrors(result.errors);
+      setFailure(`${(result.error || 'Your message could not be sent').replace(/\.$/, '')}.`);
+    } catch {
+      setFailure('Your message could not be sent. Please check your connection.');
+    }
+    setStatus('failed');
   };
 
   const inputClass = `w-full p-4 rounded-xl border outline-none transition focus:ring-2 focus:ring-blue-500 
@@ -64,21 +80,30 @@ export default function Contact({ darkMode }) {
       <div className={`p-6 md:p-10 rounded-3xl border ${darkMode ? 'bg-slate-900/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
         <h2 className={`text-3xl md:text-4xl font-extrabold mb-4 ${darkMode ? 'text-white' : 'text-slate-900'}`}>Get In Touch</h2>
         <p className={`mb-10 text-sm md:text-base ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-          Whether it's a robotics project or an Élégance Lady inquiry, my inbox is open.
+          Have a project, a job or an idea to discuss? Send me a message and I'll reply by email.
         </p>
 
-        {submitted && (
-          <div className="mb-6 p-4 bg-green-500/20 border border-green-500/50 rounded-xl text-green-400 font-semibold text-sm md:text-base">
+        {status === 'sent' && (
+          <div role="status" className={`mb-6 p-4 bg-green-500/20 border border-green-500/50 rounded-xl font-semibold text-sm md:text-base ${darkMode ? 'text-green-400' : 'text-green-700'}`}>
             ✓ Message sent successfully! I'll get back to you soon.
           </div>
         )}
 
-        <form className="grid gap-6" onSubmit={handleSubmit}>
+        {status === 'failed' && (
+          <div role="alert" className={`mb-6 p-4 bg-red-500/10 border border-red-500/50 rounded-xl font-semibold text-sm md:text-base ${darkMode ? 'text-red-300' : 'text-red-700'}`}>
+            {failure} You can also email me at{' '}
+            <a href={`mailto:${CV_DATA.email}`} className="underline">{CV_DATA.email}</a>.
+          </div>
+        )}
+
+        <form noValidate className="grid gap-6" onSubmit={handleSubmit}>
           <div className="grid sm:grid-cols-2 gap-6">
             <div>
               <input
                 type="text"
                 name="name"
+                aria-label="Your name"
+                autoComplete="name"
                 placeholder="Your Name"
                 className={`${inputClass} ${errors.name ? 'border-red-500 focus:ring-red-500' : ''}`}
                 value={formData.name}
@@ -90,6 +115,8 @@ export default function Contact({ darkMode }) {
               <input
                 type="email"
                 name="email"
+                aria-label="Email address"
+                autoComplete="email"
                 placeholder="Email Address"
                 className={`${inputClass} ${errors.email ? 'border-red-500 focus:ring-red-500' : ''}`}
                 value={formData.email}
@@ -101,7 +128,8 @@ export default function Contact({ darkMode }) {
           <div>
             <textarea
               name="message"
-              placeholder="Tell me more about your requirements..."
+              aria-label="Message"
+              placeholder="Your message"
               className={`${inputClass} ${errors.message ? 'border-red-500 focus:ring-red-500' : ''}`}
               rows="5"
               value={formData.message}
@@ -109,8 +137,19 @@ export default function Contact({ darkMode }) {
             ></textarea>
             {errors.message && <p className="text-red-500 text-xs md:text-sm mt-2">{errors.message}</p>}
           </div>
-          <button type="submit" className="bg-blue-600 text-white font-bold py-3 md:py-4 rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-600/20 text-sm md:text-base">
-            Send Message
+          {/* Hidden from people; only bots fill it in */}
+          <input
+            type="text"
+            name="website"
+            value={formData.website}
+            onChange={handleChange}
+            className="hidden"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+          <button type="submit" disabled={status === 'sending'} className="disabled:opacity-60 bg-blue-600 text-white font-bold py-3 md:py-4 rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-600/20 text-sm md:text-base">
+            {status === 'sending' ? 'Sending...' : 'Send Message'}
           </button>
         </form>
       </div>

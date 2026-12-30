@@ -15,7 +15,7 @@ export default function Projects({ darkMode }) {
 
   return (
     <section id="projects" className="max-w-6xl mx-auto py-10 md:py-20 px-4 md:px-10">
-      <h2 className={`text-3xl md:text-4xl font-bold mb-8 ${darkMode ? 'text-white' : 'text-slate-900'}`}>Featured Systems</h2>
+      <h2 className={`text-3xl md:text-4xl font-bold mb-8 ${darkMode ? 'text-white' : 'text-slate-900'}`}>Projects</h2>
       
       {/* Filter Buttons */}
       <div className="flex flex-wrap gap-2 md:gap-3 mb-12">
@@ -23,7 +23,7 @@ export default function Projects({ darkMode }) {
           <button
             key={cat}
             onClick={() => setActiveFilter(cat)}
-            className={`px-3 md:px-6 py-2 rounded-full font-semibold transition capitalize text-xs md:text-sm ${
+            className={`px-3 md:px-6 py-2 rounded-full font-semibold transition text-xs md:text-sm ${
               activeFilter === cat
                 ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
                 : darkMode 
@@ -31,7 +31,7 @@ export default function Projects({ darkMode }) {
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
           >
-            {cat}
+            {cat === 'all' ? 'All' : cat}
           </button>
         ))}
       </div>
@@ -110,6 +110,16 @@ export default function Projects({ darkMode }) {
                 ))}
               </div>
             </div>
+            {selectedProject.link && (
+              <a
+                href={selectedProject.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 transition"
+              >
+                View code on GitHub
+              </a>
+            )}
           </div>
         </div>
       )}

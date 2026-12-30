@@ -16,17 +16,19 @@ export default function Hero({ darkMode, onNavClick }) {
     <section id="home" className="max-w-6xl mx-auto py-10 md:py-20 px-4 md:px-10">
       <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16">
         <div className="flex-1">
-          <span className="text-blue-500 font-bold tracking-widest uppercase text-xs md:text-sm">Full-Stack Engineer</span>
+          <span className="text-blue-500 font-bold tracking-widest uppercase text-xs md:text-sm">{CV_DATA.role}</span>
           <h2 className={`text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 mt-4 leading-tight ${darkMode ? 'text-white' : 'text-slate-900'}`}>
-            Building <br/>
-            <span className="text-blue-500">Digital</span> System.
+            Building <span className="text-blue-500">connected</span> systems that help people.
           </h2>
           <p className={`text-base md:text-lg lg:text-xl leading-relaxed mb-8 ${darkMode ? 'text-slate-300' : 'text-slate-600'}`}>
             {CV_DATA.bio} 
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <button 
-              onClick={() => onNavClick('projects')} 
+              onClick={() => {
+                onNavClick('projects');
+                document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+              }}
               className="bg-blue-600 text-white px-6 md:px-8 py-3 md:py-4 rounded-lg font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-500/20 text-sm md:text-base"
             >
               View My Work

@@ -11,15 +11,16 @@ export default function Header({ darkMode, onThemeToggle, activeSection, onNavCl
   };
 
   return (
-    <nav className={`flex justify-between p-6 border-b ${darkMode ? 'border-slate-800' : 'border-slate-200'} sticky top-0 bg-inherit z-50`}>
+    <nav className={`flex justify-between items-center gap-3 px-4 py-4 md:p-6 border-b ${darkMode ? 'border-slate-800' : 'border-slate-200'} sticky top-0 bg-inherit z-50`}>
       <h1 className={`font-black text-xl tracking-tighter cursor-pointer transition ${darkMode ? 'text-white hover:text-blue-500' : 'text-slate-900 hover:text-blue-500'}`}>
         ALINE<span className="text-blue-500">_</span>
       </h1>
-      <div className="flex gap-8 items-center font-medium">
+      <div className="flex gap-3 sm:gap-8 items-center font-medium text-sm sm:text-base">
         <button 
           onClick={onThemeToggle} 
           className={`p-2 rounded-full transition ${darkMode ? 'bg-slate-800 text-yellow-400 hover:bg-slate-700' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
           title="Toggle theme"
+          aria-label="Toggle theme"
         >
           {darkMode ? '☀️' : '🌙'}
         </button>

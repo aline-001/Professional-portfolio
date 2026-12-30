@@ -6,8 +6,9 @@ export default function Footer({ darkMode }) {
   
   const socialLinks = [
     { name: 'GitHub', url: CV_DATA.github, icon: 'fab fa-github' },
+    { name: 'LinkedIn', url: CV_DATA.linkedin, icon: 'fab fa-linkedin-in' },
     { name: 'Email', url: `mailto:${CV_DATA.email}`, icon: 'fas fa-envelope' },
-    { name: 'Instagram', url: 'https://www.instagram.com/alineasiimwe/', icon: 'fab fa-instagram' }
+    { name: 'Instagram', url: CV_DATA.instagram, icon: 'fab fa-instagram' }
   ];
 
   return (
@@ -20,7 +21,7 @@ export default function Footer({ darkMode }) {
               ALINE<span className="text-blue-500">_</span>
             </h3>
             <p className={`text-xs md:text-sm ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-              IT Student | Full-Stack Developer
+              {CV_DATA.role}
             </p>
           </div>
 
@@ -61,7 +62,7 @@ export default function Footer({ darkMode }) {
           {/* Social Links */}
           <div>
             <h4 className={`font-bold mb-4 text-xs md:text-base ${darkMode ? 'text-white' : 'text-slate-900'}`}>Connect</h4>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-3">
               {socialLinks.map(social => (
                 <a
                   key={social.name}
@@ -74,6 +75,7 @@ export default function Footer({ darkMode }) {
                       : 'bg-slate-200 hover:bg-blue-600 text-slate-900 hover:text-white'
                   }`}
                   title={social.name}
+                  aria-label={social.name}
                 >
                   <i className={social.icon}></i>
                 </a>
