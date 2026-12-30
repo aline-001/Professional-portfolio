@@ -175,7 +175,8 @@ export const CV_DATA = {
       cat: "DevOps",
       desc: "Collects project requirements in Baserow, links them to code with StrictDoc, then works out test coverage and publishes the results as a website.",
       tech: ["Python", "StrictDoc", "Docker", "Jenkins", "Shell"],
-      link: "https://github.com/aline-001/requirements-pipeline"
+      image: "/requirements-matrix.jpg",
+      alt: "A requirements matrix with pass rate, coverage and the code linked to each requirement"
     },
     {
       title: "Ukuri AI",
@@ -187,15 +188,18 @@ export const CV_DATA = {
       title: "CivicConnect",
       cat: "Web Apps",
       desc: "Lets citizens send complaints or feedback to government agencies and follow their status. Officials review and respond from an admin dashboard.",
-      tech: ["Django", "Python", "JavaScript", "SQLite"],
-      link: "https://github.com/aline-001/civicConnect"
+      tech: ["Django", "Python", "HTML", "CSS", "SQLite"],
+      image: "/civicconnect.jpg",
+      alt: "The CivicConnect home page, where people choose what their problem is with"
     },
     {
       title: "RFID Gaming & Payment System",
       cat: "Desktop",
-      desc: "A Qt desktop app that reads RFID cards, handles payments and controls LED matrix and LCD displays over a serial connection.",
+      desc: "A Qt desktop app where people tap an RFID card to pay for a snake game. It also controls LED matrix and LCD displays through an Arduino.",
       tech: ["C++", "Qt", "SQLite", "RFID"],
-      link: "https://github.com/aline-001/Payment-System-Desktop-App"
+      link: "https://github.com/aline-001/Payment-System-Desktop-App",
+      image: "/rfid-system.jpg",
+      alt: "The snake game screen, which unlocks when you tap an RFID card"
     },
     {
       title: "Property Management System",

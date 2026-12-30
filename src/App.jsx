@@ -7,7 +7,9 @@ const CV_FILE = '/asimwe_aline_cv.pdf';
 const Out = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 
 export default function App() {
-  const [featured, ...others] = cv.projects.filter((project) => project.title !== 'SmartAid Kit');
+  const [featured, ...rest] = cv.projects.filter((project) => project.title !== 'SmartAid Kit');
+  const pictured = rest.filter((project) => project.image);
+  const others = rest.filter((project) => !project.image);
 
   return (
     <>
@@ -30,18 +32,21 @@ export default function App() {
               <a className="button button-quiet" href={CV_FILE} download="Aline_Asimwe_CV.pdf">Download my CV</a>
             </div>
           </div>
-          <img className="portrait" src="/aline.jpg" width="876" height="891" alt="Aline Asimwe, in a white shirt with her hands folded, looking at the camera" />
+          <img className="portrait" src="/aline.webp" width="1100" height="1386" alt="Aline Asimwe speaking into a microphone at an event, holding a notebook" />
         </section>
       </div>
 
       <main id="main">
         <section className="kit" id="work">
-          <div className="wrap kit-grid">
-            <div>
-              <h2>The kit that listens</h2>
-              <p>In an emergency, people don’t speak clearly, and speech recognition makes mistakes. The SmartAid Kit still has to understand them, even offline.</p>
-              <p>I wrote the logic that recognises 20 emergencies from 511 spoken phrases. When two are too close to call, it asks rather than guesses.</p>
-              <p>I also chose the hardware and write the firmware in C on an ESP32-S3. It’s a working prototype today.</p>
+          <div className="wrap">
+            <div className="kit-grid">
+              <div>
+                <h2>The kit that listens</h2>
+                <p>In an emergency, people don’t speak clearly, and speech recognition makes mistakes. The SmartAid Kit still has to understand them, even offline.</p>
+                <p>I wrote the logic that recognises 20 emergencies from 511 spoken phrases. When two are too close to call, it asks rather than guesses.</p>
+                <p>I also chose the hardware and write the firmware in C on an ESP32-S3. This is the working prototype, built into a bag.</p>
+              </div>
+              <img src="/smartaid-prototype.jpg" width="600" height="992" loading="lazy" alt="The SmartAid Kit prototype: a speaker, an ESP32 board, buttons, status lights and a small screen wired on a breadboard inside a bag" />
             </div>
             <Demo />
           </div>
@@ -58,6 +63,17 @@ export default function App() {
               <Out href={featured.link}>See the code on GitHub</Out>
             </div>
           </article>
+          <ul className="gallery">
+            {pictured.map((project) => (
+              <li key={project.title}>
+                <img src={project.image} width="1000" height="625" loading="lazy" alt={project.alt} />
+                <h3>{project.title}</h3>
+                <p>{project.desc}</p>
+                <p className="tech">{project.tech.join(', ')}</p>
+                {project.link && <Out href={project.link}>See the code on GitHub</Out>}
+              </li>
+            ))}
+          </ul>
           <ul className="projects">
             {others.map((project) => (
               <li key={project.title}>
@@ -124,8 +140,9 @@ export default function App() {
         </section>
 
         <section className="voice">
-          <div className="wrap">
+          <div className="wrap voice-grid">
             <h2>Beyond the keyboard</h2>
+            <img src="/cde-rwanda-panel.jpg" width="1500" height="1002" loading="lazy" alt="Four speakers on stage at a CDE Rwanda event, with Aline speaking on the right" />
             <ul>
               {cv.leadership.map((item) => (
                 <li key={item.title}>

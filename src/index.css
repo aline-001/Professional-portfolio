@@ -59,18 +59,14 @@ p { max-width: 62ch; text-wrap: pretty; }
 .hero h1 { font-size: clamp(3.2rem, 8.2vw, 7rem); line-height: .94; letter-spacing: -.04em; }
 .hero p { margin-top: 1.75rem; max-width: 34ch; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
-.portrait {
-  align-self: end; justify-self: center; width: 118%; max-width: none; margin-left: -9%;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 20% 80%, transparent), linear-gradient(transparent, #000 14%);
-  mask: linear-gradient(90deg, transparent, #000 20% 80%, transparent), linear-gradient(transparent, #000 14%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
+.portrait { align-self: end; justify-self: center; width: auto; max-width: 112%; height: min(43rem, calc(100svh - 5.5rem)); object-fit: contain; object-position: bottom; }
 
 /* The kit */
 .kit { background: var(--ink); color: #fff; padding-block: var(--gap); }
-.kit-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
-.kit-grid > div > p { margin-top: 1.25rem; color: #d3d8dd; max-width: 46ch; }
-.demo { background: var(--shirt); color: var(--ink); padding: clamp(1.4rem, 3vw, 2.25rem); border-radius: 3px; }
+.kit-grid img { width: 100%; height: clamp(22rem, 42vw, 33rem); object-fit: cover; object-position: 50% 45%; }
+.kit-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+.kit-grid p { margin-top: 1.25rem; color: #d3d8dd; max-width: 46ch; }
+.demo { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 5vw, 4.5rem); margin-top: clamp(2.5rem, 5vw, 4rem); background: var(--shirt); color: var(--ink); padding: clamp(1.4rem, 3vw, 2.25rem); border-radius: 3px; }
 .demo label { font-weight: 620; }
 .demo input {
   width: 100%; margin-top: .4rem; padding: .3rem 0 .5rem; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none;
@@ -80,7 +76,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .demo-examples button { padding: .4rem .75rem; border: 1px solid #aeb6bd; border-radius: 3px; background: none; font: inherit; font-size: .92rem; color: inherit; cursor: pointer; }
 .demo-examples button:hover { border-color: var(--ink); }
 .demo-examples button[aria-pressed="true"] { background: var(--wall-light); border-color: var(--ink); }
-.demo .demo-result { min-height: 6.6rem; margin-top: 1.75rem; }
+.demo .demo-result { min-height: 6rem; }
 .demo .demo-result p { color: var(--ink); }
 .demo .demo-title { font-size: 1.6rem; font-weight: 720; line-height: 1.25; }
 .demo .is-understood .demo-title { color: var(--good); }
@@ -97,6 +93,10 @@ p { max-width: 62ch; text-wrap: pretty; }
 .feature { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: end; margin-top: 3rem; }
 .feature h3 { font-size: 1.8rem; }
 .feature p { margin-block: .8rem; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); }
+.gallery img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; border: 1px solid #ccd2d7; }
+.gallery h3 { margin-top: 1.1rem; }
+.gallery p { margin-block: .5rem; }
 .projects { margin-top: clamp(3rem, 6vw, 5rem); }
 .projects li { display: grid; grid-template-columns: 1fr 1.7fr 4rem; gap: .5rem 2rem; padding-block: 1.6rem; border-top: 1px solid #ccd2d7; }
 .projects li > a { justify-self: end; align-self: start; }
@@ -121,7 +121,9 @@ p { max-width: 62ch; text-wrap: pretty; }
 .skills dd { margin: 0; }
 
 .voice { background: var(--braid); color: #fff; padding-block: var(--gap); }
-.voice ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 3rem; }
+.voice-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.voice h2 { grid-column: 1 / -1; }
+.voice ul { display: grid; gap: 2rem; }
 .voice p { margin-top: .7rem; }
 .voice .when { color: #ecc9cf; }
 .voice :focus-visible { outline-color: #fff; }
@@ -146,10 +148,10 @@ p { max-width: 62ch; text-wrap: pretty; }
 .footer a + a { margin-left: 1.5rem; }
 
 @media (max-width: 52rem) {
-  .hero, .kit-grid, .feature, .about-grid, .contact-grid, .voice ul { grid-template-columns: 1fr; }
+  .hero, .kit-grid, .feature, .about-grid, .contact-grid, .voice-grid, .demo, .gallery { grid-template-columns: 1fr; }
   .hero { min-height: 0; }
   .hero-text { padding-block: 1.5rem 0; }
-  .portrait { width: min(118%, 30rem); margin: -1rem 0 0; }
+  .portrait { width: min(100%, 25rem); height: auto; margin-top: 1.5rem; }
   .timeline > li, .skills > div { grid-template-columns: 1fr; }
   .projects li { grid-template-columns: 1fr auto; }
   .projects li > div { grid-column: 1 / -1; grid-row: 2; }

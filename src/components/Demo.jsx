@@ -24,6 +24,7 @@ export default function Demo() {
 
   return (
     <div className="demo">
+      <div>
       <label htmlFor="heard">Tell it what happened</label>
       <input id="heard" type="text" value={sentence} maxLength={120} autoComplete="off" onChange={(e) => setSentence(e.target.value)} />
       <div className="demo-examples">
@@ -31,6 +32,8 @@ export default function Demo() {
           <button key={example} type="button" aria-pressed={example === sentence} onClick={() => setSentence(example)}>{example}</button>
         ))}
       </div>
+      </div>
+      <div>
       <div className={`demo-result is-${outcome.result}`} aria-live="polite">
         <p className="demo-title">{title}</p>
         <p>{reason}</p>
@@ -41,6 +44,7 @@ export default function Demo() {
       </div>
       <p className="demo-scale">Best match {percent}%. It needs {THRESHOLD * 100}% to act.</p>
       <p className="demo-note">A simplified web demo with six emergencies, not medical help. In a real emergency, call your local emergency number.</p>
+      </div>
     </div>
   );
 }
