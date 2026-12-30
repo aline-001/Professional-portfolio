@@ -41,6 +41,9 @@ function validate({ name, email, message }) {
 
 const text = (value) => (typeof value === 'string' ? value.trim() : '');
 
+// Reads a setting, ignoring spaces or quotes picked up when it was pasted.
+const setting = (name) => (process.env[name] || '').trim().replace(/^(["'])(.*)\1$/, '$2').trim();
+
 export async function POST(request) {
   let body;
   try {
@@ -65,7 +68,9 @@ export async function POST(request) {
     return Response.json({ error: 'Please check the form', errors }, { status: 400 });
   }
 
-  const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM } = process.env;
+  const RESEND_API_KEY = setting('RESEND_API_KEY');
+  const CONTACT_TO_EMAIL = setting('CONTACT_TO_EMAIL');
+  const CONTACT_FROM = setting('CONTACT_FROM');
   if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) {
     console.error('Contact form: RESEND_API_KEY or CONTACT_TO_EMAIL is not set');
     return Response.json({ error: 'The contact form is not available right now' }, { status: 503 });

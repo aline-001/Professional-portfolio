@@ -68,3 +68,9 @@ test('limits repeated messages from one visitor', async () => {
   for (let i = 0; i < 5; i++) assert.equal((await send(valid, '9.9.9.9')).status, 200);
   assert.equal((await send(valid, '9.9.9.9')).status, 429);
 });
+
+test('ignores spaces and quotes around pasted settings', async () => {
+  process.env.CONTACT_TO_EMAIL = ' "owner@example.com" \n';
+  assert.equal((await send(valid)).status, 200);
+  assert.deepEqual(sent[0].to, ['owner@example.com']);
+});
