@@ -2,7 +2,7 @@
 
 My portfolio website, live at [asimwealine.vercel.app](https://asimwealine.vercel.app).
 
-- **Frontend:** React, Vite and Tailwind CSS
+- **Frontend:** React, Vite and plain CSS (`src/index.css`)
 - **Backend:** a Vercel Function (`api/contact.js`) that emails me messages from the contact form through [Resend](https://resend.com)
 
 ## Run it locally

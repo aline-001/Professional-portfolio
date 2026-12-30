@@ -74,3 +74,12 @@ test('ignores spaces and quotes around pasted settings', async () => {
   assert.equal((await send(valid)).status, 200);
   assert.deepEqual(sent[0].to, ['owner@example.com']);
 });
+
+test('shows the failure reason on previews only', async () => {
+  globalThis.fetch = async () => new Response('bad key', { status: 401 });
+  process.env.VERCEL_ENV = 'preview';
+  assert.match((await (await send(valid)).json()).error, /401: bad key/);
+  process.env.VERCEL_ENV = 'production';
+  assert.doesNotMatch((await (await send(valid)).json()).error, /401/);
+  delete process.env.VERCEL_ENV;
+});

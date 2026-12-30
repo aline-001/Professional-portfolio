@@ -1,7 +1,6 @@
 export const CV_DATA = {
   // Personal Info
   name: "Asimwe Aline",
-  role: "IoT, Cloud & Full-Stack Developer",
   email: "asimwealine2004@gmail.com",
   phone: "+250 790045937",
   github: "https://github.com/aline-001",
@@ -9,9 +8,7 @@ export const CV_DATA = {
   instagram: "https://www.instagram.com/alineasiimwe/",
   location: "Kigali, Rwanda",
 
-  bio: "I am a final-year IT student at the University of Rwanda and CTO of FalconAid Tech, where I build a smart first aid kit that talks people through an emergency. I work across devices, cloud and web: ESP32 firmware, automated pipelines and full-stack apps.",
-
-  summary: "I started in web development, and my internship at UR UniPod led me to the work I enjoy most: connecting hardware to the cloud and automating how systems are built and published. I also love teaching, especially girls who are starting out in tech.",
+  intro: "I'm building a first aid kit that listens to what happened, then talks you through what to do. I'm the CTO of FalconAid Tech and a final-year IT student in Kigali, working across hardware, cloud and web.",
 
   // Experience
   experience: [
@@ -228,23 +225,8 @@ export const CV_DATA = {
     }
   ],
 
-  languages: [
-    { name: "English", level: 5 },
-    { name: "Kinyarwanda", level: 5 }
-  ],
-
-  softSkills: [
-    "Communication and presentation",
-    "Pitching and public speaking",
-    "Teaching and mentoring",
-    "Teamwork",
-    "Problem solving",
-    "Quick learner"
-  ],
-
-  hobbies: [
-    "UI/UX and logo design",
-    "Learning new technologies",
-    "Mentoring girls in tech"
+  about: [
+    "I started in web development. Then I joined a hardware training at UR UniPod and found the work I enjoy most: connecting devices to the cloud, and automating how systems are built and published.",
+    "I also teach web development and mentor girls who have the same dreams I had at their age."
   ]
 };

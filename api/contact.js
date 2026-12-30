@@ -97,7 +97,9 @@ export async function POST(request) {
     if (!response.ok) throw new Error(`Resend answered ${response.status}: ${await response.text()}`);
   } catch (error) {
     console.error('Contact form: email not sent.', error);
-    return Response.json({ error: 'Your message could not be sent' }, { status: 502 });
+    // On Vercel previews (visible only to the site owner) say exactly what went wrong.
+    const reason = process.env.VERCEL_ENV === 'preview' ? ` (${error.message})` : '';
+    return Response.json({ error: `Your message could not be sent${reason}` }, { status: 502 });
   }
 
   return Response.json({ ok: true });
