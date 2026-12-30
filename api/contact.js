@@ -3,8 +3,11 @@
 //
 // Environment variables (Vercel > Project > Settings > Environment Variables):
 //   RESEND_API_KEY    required, from https://resend.com/api-keys
-//   CONTACT_TO_EMAIL  required, the inbox that receives messages
 //   CONTACT_FROM      optional, a sender on a domain verified in Resend
+
+// Without a domain verified in Resend, messages can only go to the Resend
+// account's own address, which is the email in src/constants.js.
+import { CV_DATA } from '../src/constants.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const LIMITS = { name: 100, email: 200, message: 5000 };
@@ -69,10 +72,9 @@ export async function POST(request) {
   }
 
   const RESEND_API_KEY = setting('RESEND_API_KEY');
-  const CONTACT_TO_EMAIL = setting('CONTACT_TO_EMAIL');
   const CONTACT_FROM = setting('CONTACT_FROM');
-  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) {
-    console.error('Contact form: RESEND_API_KEY or CONTACT_TO_EMAIL is not set');
+  if (!RESEND_API_KEY) {
+    console.error('Contact form: RESEND_API_KEY is not set');
     return Response.json({ error: 'The contact form is not available right now' }, { status: 503 });
   }
 
@@ -87,7 +89,7 @@ export async function POST(request) {
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from: CONTACT_FROM || 'Portfolio <onboarding@resend.dev>',
-        to: [CONTACT_TO_EMAIL],
+        to: [CV_DATA.email],
         reply_to: data.email,
         subject: `Portfolio message from ${data.name}`,
         text: `Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`,

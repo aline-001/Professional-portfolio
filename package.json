@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.1",
+    "@vercel/blob": "^3.0.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

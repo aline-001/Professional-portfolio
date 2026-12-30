@@ -156,81 +156,71 @@ export const CV_DATA = {
     }
   ],
 
-  projects: [
-    {
-      title: "SmartAid Kit",
-      cat: "IoT & AI",
-      desc: "A smart first aid kit from FalconAid Tech. You say what happened, and it talks you through first aid step by step, even offline. Currently a working prototype.",
-      tech: ["ESP32-S3", "C", "Speech recognition", "IoT"]
-    },
-    {
-      title: "MDG Shoe Laundry",
-      cat: "Web Apps",
-      desc: "A full-stack platform for a shoe cleaning business. Customers book and track orders and leave reviews, while staff manage orders, services and payments from a dashboard.",
-      tech: ["React", "TypeScript", "NestJS", "Prisma", "PostgreSQL"],
-      link: "https://github.com/aline-001/MDG-COMPANY-LTD"
-    },
-    {
-      title: "Requirements Traceability Pipeline",
-      cat: "DevOps",
-      desc: "Collects project requirements in Baserow, links them to code with StrictDoc, then works out test coverage and publishes the results as a website.",
-      tech: ["Python", "StrictDoc", "Docker", "Jenkins", "Shell"],
-      image: "/requirements-matrix.jpg",
-      alt: "A requirements matrix with pass rate, coverage and the code linked to each requirement"
-    },
-    {
-      title: "Ukuri AI",
-      cat: "IoT & AI",
-      desc: "An exam monitoring system that flags cheating using object, behaviour and sound detection, built by a team in the CMU-Africa Bridge Program. I trained the behaviour detection model.",
-      tech: ["Machine learning", "Edge AI"]
-    },
-    {
-      title: "CivicConnect",
-      cat: "Web Apps",
-      desc: "Lets citizens send complaints or feedback to government agencies and follow their status. Officials review and respond from an admin dashboard.",
-      tech: ["Django", "Python", "HTML", "CSS", "SQLite"],
-      image: "/civicconnect.jpg",
-      alt: "The CivicConnect home page, where people choose what their problem is with"
-    },
-    {
-      title: "RFID Gaming & Payment System",
-      cat: "Desktop",
-      desc: "A Qt desktop app where people tap an RFID card to pay for a snake game. It also controls LED matrix and LCD displays through an Arduino.",
-      tech: ["C++", "Qt", "SQLite", "RFID"],
-      link: "https://github.com/aline-001/Payment-System-Desktop-App",
-      image: "/rfid-system.jpg",
-      alt: "The snake game screen, which unlocks when you tap an RFID card"
-    },
-    {
-      title: "Property Management System",
-      cat: "Web Apps",
-      desc: "A Django app for managing properties, units, tenants and leases.",
-      tech: ["Django", "Python", "SQLite"],
-      link: "https://github.com/aline-001/my-enhanced-property-management"
-    },
-    {
-      title: "Dream Home",
-      cat: "Web Apps",
-      desc: "A real estate management system with a login and an admin dashboard for managing records.",
-      tech: ["PHP", "MySQL", "JavaScript"],
-      link: "https://github.com/aline-001/dream-home-project"
-    },
-    {
-      title: "Élégance Lady",
-      cat: "Web Apps",
-      desc: "An online boutique for women's fashion.",
-      tech: ["React", "Django", "Node.js"]
-    },
-    {
-      title: "MediVistaX",
-      cat: "Web Apps",
-      desc: "A healthcare platform idea in progress, connecting patients with doctors, medication delivery and counselling.",
-      tech: ["React", "Node.js", "MySQL", "Tailwind CSS"]
-    }
-  ],
 
   about: [
     "I started in web development. Then I joined a hardware training at UR UniPod and found the work I enjoy most: connecting devices to the cloud, and automating how systems are built and published.",
     "I also teach web development and mentor girls who have the same dreams I had at their age."
   ]
 };
+
+// The starting list of works. Once something is saved from /admin, the site uses
+// that list instead and ignores this one.
+export const WORKS = [
+  {
+    title: "MDG Shoe Laundry",
+    desc: "A full-stack platform for a shoe cleaning business. Customers book and track orders and leave reviews, while staff manage orders, services and payments from a dashboard.",
+    image: "/mdg-shoe-laundry.jpg",
+    alt: "The MDG Shoe Laundry home page, showing a shoe before and after cleaning",
+    tech: ["React", "TypeScript", "NestJS", "Prisma", "PostgreSQL"],
+    link: "https://github.com/aline-001/MDG-COMPANY-LTD"
+  },
+  {
+    title: "Requirements Traceability Pipeline",
+    desc: "Collects project requirements in Baserow, links them to code with StrictDoc, then works out test coverage and publishes the results as a website.",
+    tech: ["Python", "StrictDoc", "Docker", "Jenkins", "Shell"],
+    image: "/requirements-matrix.jpg",
+    alt: "A requirements matrix with pass rate, coverage and the code linked to each requirement"
+  },
+  {
+    title: "Ukuri AI",
+    desc: "An exam monitoring system that flags cheating using object, behaviour and sound detection, built by a team in the CMU-Africa Bridge Program. I trained the behaviour detection model.",
+    tech: ["Machine learning", "Edge AI"]
+  },
+  {
+    title: "CivicConnect",
+    desc: "Lets citizens send complaints or feedback to government agencies and follow their status. Officials review and respond from an admin dashboard.",
+    tech: ["Django", "Python", "HTML", "CSS", "SQLite"],
+    image: "/civicconnect.jpg",
+    alt: "The CivicConnect home page, where people choose what their problem is with"
+  },
+  {
+    title: "RFID Gaming & Payment System",
+    desc: "A Qt desktop app where people tap an RFID card to pay for a snake game. It also controls LED matrix and LCD displays through an Arduino.",
+    tech: ["C++", "Qt", "SQLite", "RFID"],
+    link: "https://github.com/aline-001/Payment-System-Desktop-App",
+    image: "/rfid-system.jpg",
+    alt: "The snake game screen, which unlocks when you tap an RFID card"
+  },
+  {
+    title: "Property Management System",
+    desc: "A Django app for managing properties, units, tenants and leases.",
+    tech: ["Django", "Python", "SQLite"],
+    link: "https://github.com/aline-001/my-enhanced-property-management"
+  },
+  {
+    title: "Dream Home",
+    desc: "A real estate management system with a login and an admin dashboard for managing records.",
+    tech: ["PHP", "MySQL", "JavaScript"],
+    link: "https://github.com/aline-001/dream-home-project"
+  },
+  {
+    title: "Élégance Lady",
+    desc: "An online boutique for women's fashion.",
+    tech: ["React", "Django", "Node.js"]
+  },
+  {
+    title: "MediVistaX",
+    desc: "A healthcare platform idea in progress, connecting patients with doctors, medication delivery and counselling.",
+    tech: ["React", "Node.js", "MySQL", "Tailwind CSS"]
+  }
+];

@@ -1,6 +1,7 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { POST } from '../api/contact.js';
+import { CV_DATA } from '../src/constants.js';
 
 const valid = { name: 'Test Visitor', email: 'visitor@example.com', message: 'Hello, I like your work.' };
 const realFetch = globalThis.fetch;
@@ -17,7 +18,6 @@ const send = (body, ip = `10.0.0.${++visitor}`) =>
 beforeEach(() => {
   sent = [];
   process.env.RESEND_API_KEY = 'test-key';
-  process.env.CONTACT_TO_EMAIL = 'owner@example.com';
   globalThis.fetch = async (url, options) => {
     sent.push(JSON.parse(options.body));
     return Response.json({ id: '1' });
@@ -27,7 +27,7 @@ afterEach(() => { globalThis.fetch = realFetch; });
 
 test('sends a valid message, with replies going to the visitor', async () => {
   assert.equal((await send(valid)).status, 200);
-  assert.deepEqual(sent[0].to, ['owner@example.com']);
+  assert.deepEqual(sent[0].to, [CV_DATA.email]);
   assert.equal(sent[0].reply_to, valid.email);
   assert.match(sent[0].text, /I like your work/);
 });
@@ -67,12 +67,6 @@ test('reports an error when the email service fails', async () => {
 test('limits repeated messages from one visitor', async () => {
   for (let i = 0; i < 5; i++) assert.equal((await send(valid, '9.9.9.9')).status, 200);
   assert.equal((await send(valid, '9.9.9.9')).status, 429);
-});
-
-test('ignores spaces and quotes around pasted settings', async () => {
-  process.env.CONTACT_TO_EMAIL = ' "owner@example.com" \n';
-  assert.equal((await send(valid)).status, 200);
-  assert.deepEqual(sent[0].to, ['owner@example.com']);
 });
 
 test('shows the failure reason on previews only', async () => {

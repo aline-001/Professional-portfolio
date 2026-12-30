@@ -90,10 +90,12 @@ p { max-width: 62ch; text-wrap: pretty; }
 .demo .demo-note { margin-top: 1.25rem; color: var(--ink-soft); font-size: .88rem; }
 
 /* Work */
+.feature img { width: 100%; max-height: 34rem; object-fit: cover; object-position: top; }
 .feature { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: end; margin-top: 3rem; }
 .feature h3 { font-size: 1.8rem; }
 .feature p { margin-block: .8rem; }
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); }
+.works-loading { min-height: 60rem; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.5rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); }
 .gallery img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; border: 1px solid #ccd2d7; }
 .gallery h3 { margin-top: 1.1rem; }
 .gallery p { margin-block: .5rem; }
@@ -148,7 +150,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .footer a + a { margin-left: 1.5rem; }
 
 @media (max-width: 52rem) {
-  .hero, .kit-grid, .feature, .about-grid, .contact-grid, .voice-grid, .demo, .gallery { grid-template-columns: 1fr; }
+  .hero, .kit-grid, .feature, .about-grid, .contact-grid, .voice-grid, .demo { grid-template-columns: 1fr; }
   .hero { min-height: 0; }
   .hero-text { padding-block: 1.5rem 0; }
   .portrait { width: min(100%, 25rem); height: auto; margin-top: 1.5rem; }

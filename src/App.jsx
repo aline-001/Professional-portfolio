@@ -1,16 +1,13 @@
 import React from 'react';
 import Contact from './components/Contact';
 import Demo from './components/Demo';
+import Works from './components/Works';
 import { CV_DATA as cv } from './constants';
 
 const CV_FILE = '/asimwe_aline_cv.pdf';
 const Out = ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 
 export default function App() {
-  const [featured, ...rest] = cv.projects.filter((project) => project.title !== 'SmartAid Kit');
-  const pictured = rest.filter((project) => project.image);
-  const others = rest.filter((project) => !project.image);
-
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -54,38 +51,7 @@ export default function App() {
 
         <section className="wrap section">
           <h2>More of my work</h2>
-          <article className="feature">
-            <img src="/mdg-shoe-laundry.jpg" width="1280" height="698" loading="lazy" alt="The MDG Shoe Laundry home page, showing a trainer before and after cleaning" />
-            <div>
-              <h3>{featured.title}</h3>
-              <p>{featured.desc}</p>
-              <p className="tech">{featured.tech.join(', ')}</p>
-              <Out href={featured.link}>See the code on GitHub</Out>
-            </div>
-          </article>
-          <ul className="gallery">
-            {pictured.map((project) => (
-              <li key={project.title}>
-                <img src={project.image} width="1000" height="625" loading="lazy" alt={project.alt} />
-                <h3>{project.title}</h3>
-                <p>{project.desc}</p>
-                <p className="tech">{project.tech.join(', ')}</p>
-                {project.link && <Out href={project.link}>See the code on GitHub</Out>}
-              </li>
-            ))}
-          </ul>
-          <ul className="projects">
-            {others.map((project) => (
-              <li key={project.title}>
-                <h3>{project.title}</h3>
-                <div>
-                  <p>{project.desc}</p>
-                  <p className="tech">{project.tech.join(', ')}</p>
-                </div>
-                {project.link && <Out href={project.link}>Code<span className="sr"> for {project.title}</span></Out>}
-              </li>
-            ))}
-          </ul>
+          <Works />
         </section>
 
         <section className="about">
