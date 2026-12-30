@@ -23,7 +23,7 @@ export const CV_DATA = {
       program: "SmartAid Kit",
       highlights: [
         "Lead technology and product development for a smart first aid kit that gives spoken, step-by-step guidance and works offline",
-        "Chose the kit's hardware and write its firmware in C for the ESP32-S3",
+        "Chose the kit's hardware and write its firmware in C for the ESP32-S3, with a bridge that passes updates to kits over ESP-NOW",
         "Wrote the matching logic that recognises 20 emergencies from 511 spoken phrases, and asks the user to clarify instead of guessing"
       ]
     },
@@ -39,7 +39,7 @@ export const CV_DATA = {
       ]
     },
     {
-      title: "Software Developer Intern",
+      title: "Full-Stack Software Engineering Intern",
       company: "Fluxify Ltd",
       location: "Kigali, Rwanda",
       period: "Oct 2025 - Dec 2025",
@@ -109,6 +109,7 @@ export const CV_DATA = {
   certificates: [
     "Cisco Networking",
     "freeCodeCamp Web Development",
+    "Generative AI (Foundations, Medium and Master), Ingazi with Microsoft Learning and Accenture",
     "She Can Code, Igire Rwanda"
   ],
 
@@ -134,7 +135,7 @@ export const CV_DATA = {
   skills: [
     {
       category: "IoT & Edge AI",
-      items: ["ESP32", "ESP-IDF", "Embedded C", "Sensors", "Edge Impulse"]
+      items: ["ESP32", "ESP-IDF", "Embedded C", "Sensors", "Edge Impulse", "Model training", "OTA updates"]
     },
     {
       category: "DevOps & Tools",
@@ -182,7 +183,7 @@ export const CV_DATA = {
     {
       title: "Ukuri AI",
       cat: "IoT & AI",
-      desc: "An exam monitoring system built by a team in the CMU-Africa Bridge Program. I trained the behaviour detection model.",
+      desc: "An exam monitoring system that flags cheating using object, behaviour and sound detection, built by a team in the CMU-Africa Bridge Program. I trained the behaviour detection model.",
       tech: ["Machine learning", "Edge AI"]
     },
     {
